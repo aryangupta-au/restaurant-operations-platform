@@ -1,0 +1,6 @@
+name,category,price,allergens,prepMinutes,station
+Roast pumpkin soup (sample),Starters,16.50,dairy,10,pantry
+Grilled octopus (sample),Starters,24.00,shellfish,14,grill
+Kids nuggets & chips (sample),Mains,15.00,gluten;egg,12,fryer
+Broken row missing price (sample),Mains,,dairy,10,grill
+Unknown category row (sample),Specials,20.00,,10,pantry

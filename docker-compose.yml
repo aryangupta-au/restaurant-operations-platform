@@ -1,0 +1,30 @@
+# Local stack: API + PostgreSQL (schema design target).
+# The demo API currently runs on its seeded in-memory store; the database
+# service is provided so db/schema.sql, seed and reporting SQL can be
+# applied and inspected. Demo credentials only — change outside local use.
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      AUTH_SECRET: "local-demo-secret-change-me"
+      DATABASE_URL: "postgres://restaurant:restaurant@db:5432/restaurant_ops"
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: restaurant
+      POSTGRES_PASSWORD: restaurant
+      POSTGRES_DB: restaurant_ops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/migrations/002_indexes_and_views.sql:/docker-entrypoint-initdb.d/02-indexes.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/03-seed.sql:ro
+volumes:
+  pgdata:
